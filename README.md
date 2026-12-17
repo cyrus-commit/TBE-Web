@@ -1,193 +1,385 @@
-# 🚀 TBE Platform
+🚀 The Boring Education — TBE Platform
 
-A comprehensive Turborepo monorepo housing all The Boring Education frontend applications, shared packages, and centralized configurations.
+<p align="center">
+  <strong>A unified learning ecosystem built for developers, students, and future engineers.</strong>
+</p><p align="center">
+  <img src="https://img.shields.io/badge/Monorepo-Turborepo-EF4444?style=for-the-badge&logo=turborepo&logoColor=white" />
+  <img src="https://img.shields.io/badge/Framework-Next.js-black?style=for-the-badge&logo=next.js" />
+  <img src="https://img.shields.io/badge/Language-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/Package_Manager-pnpm-F69220?style=for-the-badge&logo=pnpm&logoColor=white" />
+</p><p align="center">
+  <img src="https://img.shields.io/badge/Architecture-Modular-blue?style=flat-square" />
+  <img src="https://img.shields.io/badge/Testing-Vitest-6E9F18?style=flat-square&logo=vitest" />
+  <img src="https://img.shields.io/badge/Database-MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" />
+  <img src="https://img.shields.io/badge/Deployment-Vercel-black?style=flat-square&logo=vercel" />
+</p>---
 
-## 🏗️ Architecture Overview
+📌 Overview
 
-```
+TBE Platform is a comprehensive Turborepo monorepo powering the digital ecosystem of The Boring Education.
+
+It brings together multiple learning applications, developer tools, shared packages, and centralized infrastructure into a unified workspace designed for scalability, maintainability, and rapid development.
+
+From interview preparation and technical learning to DSA practice, quizzes, and resume building, TBE aims to provide an integrated learning experience across the developer journey.
+
+🎯 Core Objectives
+
+- Build a unified ecosystem of learning applications.
+- Maintain reusable UI components and shared business logic.
+- Reduce duplication through centralized packages.
+- Enable consistent development workflows across applications.
+- Improve reliability through automated testing and CI/CD.
+- Support independent application deployment within a shared codebase.
+
+---
+
+🏗️ System Architecture
+
 tbe-platform/
-├── apps/                        # 📱 Applications
-│   ├── platform/               # 🏠 Main TBE platform (Port: 3000)
-│   ├── prep-yatra/             # 🧭 Interview preparation tool (Port: 3001)
-│   ├── quizes/                 # 🧠 Quiz platform (Port: 3002)
-│   ├── onboarding/             # 🎯 User onboarding flow (Port: 3003)
-│   ├── api/                    # 🌐 Centralized API service (Port: 3004)
-│   ├── techyatra/              # 🛠️ Tech learning journey
-│   ├── dsayatra/               # 📊 DSA practice platform
-│   ├── resume-yatra/           # 📄 Resume builder
-│   └── testing/                # 🧪 Testing suite (unit, API, E2E)
-├── packages/                    # 📦 Shared Packages
-│   ├── components/             # 💅 Shared UI components
-│   ├── hooks/                  # 🎣 Shared React hooks
-│   ├── utils/                  # ⚙️ Shared utilities
-│   ├── types/                  # 📄 TypeScript types
-│   ├── constants/              # 📋 Shared constants
-│   ├── services/               # 🔌 API services
-│   ├── auth/                   # 🔐 Authentication logic
-│   ├── interface/              # 🔗 Interface definitions
-│   ├── config/                 # ⚙️ Shared configurations
-│   ├── eslint-config/          # 🔍 ESLint configurations
-│   └── typescript-config/      # 🔧 TypeScript configurations
-└── .github/workflows/          # 🤖 CI/CD workflows
-```
+│
+├── apps/                           # Applications & Services
+│   ├── platform/                   # Main Learning Platform
+│   ├── prep-yatra/                 # Interview Preparation
+│   ├── quizes/                     # Interactive Quiz Platform
+│   ├── onboarding/                 # User Onboarding & Registration
+│   ├── api/                        # Centralized API Service
+│   ├── techyatra/                  # Technology Learning Roadmaps
+│   ├── dsayatra/                   # DSA Practice Platform
+│   ├── resume-yatra/               # Resume Builder
+│   └── testing/                    # Testing & Quality Tooling
+│
+├── packages/                       # Shared Workspace Packages
+│   ├── components/                 # Reusable UI Components
+│   ├── hooks/                      # Shared React Hooks
+│   ├── utils/                      # Utility Functions
+│   ├── types/                      # TypeScript Definitions
+│   ├── constants/                  # Shared Constants
+│   ├── services/                   # API & Service Layer
+│   ├── auth/                       # Authentication Logic
+│   ├── interface/                  # Interface Definitions
+│   ├── config/                     # Shared Configuration
+│   ├── eslint-config/               # ESLint Presets
+│   └── typescript-config/           # TypeScript Presets
+│
+├── docs/                            # Engineering Documentation
+│
+├── .github/
+│   └── workflows/                  # CI/CD Automation
+│
+├── turbo.json                       # Turborepo Pipeline Configuration
+├── pnpm-workspace.yaml              # Workspace Configuration
+├── package.json                     # Root Scripts & Dependencies
+└── README.md                        # Project Documentation
 
-## 🛠️ Prerequisites
+🧩 Architecture Principles
 
-- **Node.js**: >= 20.x
-- **pnpm**: >= 9.12.0 (Install: `npm install -g pnpm@9.15.9`)
-- **MongoDB**: For database operations (local or cloud)
+Principle| Implementation
+Modularity| Independent apps within a shared workspace
+Reusability| Centralized UI, hooks, utilities, and services
+Type Safety| Shared TypeScript definitions and configs
+Scalability| Turborepo task orchestration and caching
+Maintainability| Consistent conventions and centralized tooling
+Quality| Automated linting, type checks, and testing
 
-## 🚀 Quick Start
+---
 
-### 1. Clone & Install
+📱 Applications
 
-```bash
-# Clone the repository
+Application| Port| Technology| Purpose
+Platform| 3000| Next.js| Main learning ecosystem
+Prep Yatra| 3001| Next.js| Interview preparation
+Quizes| 3002| Next.js| Interactive quizzes and analytics
+Onboarding| 3003| Vite + React| User registration and onboarding
+API| 3004| Next.js| Centralized API service
+Tech Yatra| —| Next.js| Technology learning roadmaps
+DSA Yatra| —| Next.js| Data structures and algorithms
+Resume Yatra| —| Next.js| Resume creation and management
+
+---
+
+🛠️ Tech Stack
+
+Category| Technology
+Monorepo| Turborepo
+Package Manager| pnpm
+Frontend| Next.js, React, Vite
+Language| TypeScript
+Backend| Next.js API
+Database| MongoDB
+Authentication| NextAuth / Shared Auth
+Testing| Vitest, MSW
+Code Quality| ESLint, TypeScript
+SEO| Lighthouse, next-sitemap, JSON-LD
+API Deployment| Google Cloud Run
+Frontend Deployment| Vercel
+CI/CD| GitHub Actions
+
+---
+
+⚡ Getting Started
+
+Prerequisites
+
+Ensure the following tools are installed:
+
+- Node.js: ">= 20.x"
+- pnpm: ">= 9.12.0"
+- MongoDB: Local instance or cloud database
+
+Install pnpm if needed:
+
+npm install -g pnpm@9.15.9
+
+1. Clone the Repository
+
 git clone <repository-url>
+
 cd tbe-platform
 
-# Install all dependencies
+2. Install Dependencies
+
 pnpm install
-```
 
-### 2. Environment Setup
+3. Configure Environment Variables
 
-Copy the environment template and configure your variables:
+Create your local environment configuration:
 
-```bash
-# Copy environment template
 cp .env.example .env.local
 
-# Edit with your actual values
-# Required: MONGODB_URI, NEXTAUTH_SECRET, etc.
-```
+Configure the required credentials and service URLs in ".env.local".
 
-### 3. Development
+4. Start Development
 
-```bash
-# Start all applications
+Run all configured applications:
+
 pnpm dev
 
-# Or run individual apps
-pnpm dev:platform      # Main platform (localhost:3000)
-pnpm dev:prep-yatra     # Prep Yatra (localhost:3001)
-pnpm dev:quizes         # Quizes (localhost:3002)
-pnpm dev:onboarding     # Onboarding (localhost:3003)
-pnpm dev:api            # API service (localhost:3004)
-pnpm dev:techyatra      # Tech Yatra
-pnpm dev:dsayatra       # DSA Yatra
-pnpm dev:resume-yatra   # Resume Yatra
-```
+Or start individual applications:
 
-## 📦 Applications
+pnpm dev:platform
+pnpm dev:prep-yatra
+pnpm dev:quizes
+pnpm dev:onboarding
+pnpm dev:api
+pnpm dev:techyatra
+pnpm dev:dsayatra
+pnpm dev:resume-yatra
 
-| App              | Port | Framework    | Description                                          |
-| ---------------- | ---- | ------------ | ---------------------------------------------------- |
-| **platform**     | 3000 | Next.js      | Main TBE platform with courses, projects, interviews |
-| **prep-yatra**   | 3001 | Next.js      | Comprehensive interview preparation platform         |
-| **quizes**       | 3002 | Next.js      | Interactive quiz platform with analytics             |
-| **onboarding**   | 3003 | Vite + React | User onboarding and registration flow                |
-| **api**          | 3004 | Next.js API  | Centralized API service for all apps                 |
-| **techyatra**    | -    | Next.js      | Technology learning roadmaps                         |
-| **dsayatra**     | -    | Next.js      | Data structures & algorithms practice                |
-| **resume-yatra** | -    | Next.js      | Professional resume builder                          |
+---
 
-## 🔧 Development Commands
+📦 Shared Packages
 
-### Building
+The shared packages layer provides common functionality across the entire ecosystem.
 
-```bash
-# Build all applications
+Package| Description
+"@tbe/components"| Reusable UI components, forms, modals, buttons, and layouts
+"@tbe/hooks"| Shared React hooks for authentication, APIs, analytics, and application logic
+"@tbe/utils"| Utility functions, database helpers, and API utilities
+"@tbe/types"| Shared TypeScript interfaces and definitions
+"@tbe/constants"| Common constants and application configurations
+"@tbe/services"| API service functions and integrations
+"@tbe/auth"| Authentication logic and reusable authentication components
+
+Example Usage
+
+import { Button, Card, Modal } from "@tbe/components";
+
+import { useAuth, useApi } from "@tbe/hooks";
+
+import { connectToDatabase, sendRequest } from "@tbe/utils";
+
+import { User, APIResponse } from "@tbe/types";
+
+---
+
+🧑‍💻 Development Workflow
+
+Build
+
+# Build the entire workspace
 pnpm build
 
-# Build specific apps
+# Build individual applications
 pnpm build:platform
 pnpm build:prep-yatra
 pnpm build:quizes
 pnpm build:onboarding
 pnpm build:api
-```
 
-### Code Quality
+Code Quality
 
-```bash
-# Lint all packages
+# Lint workspace
 pnpm lint
 
 # Format code
 pnpm format
 
-# Type checking
+# TypeScript validation
 pnpm check-types
-```
 
-### Package Management
+Package Management
 
-```bash
-# Install dependencies for all packages
+# Install workspace dependencies
 pnpm install
 
-# Add dependency to specific app
+# Add a dependency to a specific application
 pnpm --filter @tbe/platform add <package>
 
-# Add dependency to workspace root
+# Add a dependency to the workspace root
 pnpm add -w <package>
-```
 
-## 📚 Shared Packages
+---
 
-All applications use these shared packages:
+🧪 Testing & Quality Assurance
 
-- `@tbe/components` - 300+ UI components (buttons, modals, forms, etc.)
-- `@tbe/hooks` - 30+ React hooks (auth, API, analytics, etc.)
-- `@tbe/utils` - Utilities (auth, database, API helpers)
-- `@tbe/types` - TypeScript interfaces and types
-- `@tbe/constants` - Shared constants and configurations
-- `@tbe/services` - API service functions
-- `@tbe/auth` - Authentication logic and components
+The testing infrastructure lives in "apps/testing/" and uses Vitest and Mock Service Worker (MSW).
 
-### Usage Example
+Available Commands
 
-```typescript
-// Import UI components
-import { Button, Card, Modal } from "@tbe/components";
+# Run all tests
+pnpm test
 
-// Import hooks
-import { useAuth, useApi } from "@tbe/hooks";
+# Unit tests
+pnpm test:unit
 
-// Import utilities
-import { connectToDatabase, sendRequest } from "@tbe/utils";
+# Watch mode
+pnpm test:unit:watch
 
-// Import types
-import { User, APIResponse } from "@tbe/types";
-```
+# API endpoint tests
+pnpm test:api
 
-## 🚀 Deployment
+# Generate coverage report
+pnpm test:coverage
 
-### API Deployment (Google Cloud Run)
+Coverage Requirements
 
-```bash
+Metric| Minimum
+Statements| 70%
+Branches| 65%
+
+CI Validation
+
+Automated checks run on pull requests targeting the "development" and "production" branches.
+
+- Build validation
+- Lint checks
+- TypeScript validation
+- Automated tests
+
+For detailed testing documentation, see ""apps/testing/README.md"" (apps/testing/README.md).
+
+For ongoing refactoring and stability work, see ""docs/code-stability.md"" (docs/code-stability.md).
+
+---
+
+🔍 SEO & Search Optimization
+
+TBE includes automated SEO tooling to improve search visibility and technical SEO health across applications.
+
+SEO Audit
+
+# Audit local applications
+pnpm seo:audit
+
+# Audit production URLs
+pnpm seo:audit:prod
+
+Sitemap Generation
+
+Sitemaps and "robots.txt" files are generated during the build process using "next-sitemap".
+
+pnpm build:platform
+
+Expected output:
+
+public/
+├── sitemap.xml
+└── robots.txt
+
+SEO Inspector
+
+A visual dashboard for monitoring SEO performance is available through the testing application.
+
+cd apps/testing
+
+pnpm dev
+
+Open:
+
+http://localhost:3099/seo
+
+Features include:
+
+- Lighthouse score monitoring
+- Meta tag validation
+- Route indexing status
+- SEO priority inspection
+- SEO improvement tracking
+
+Structured Data
+
+Reusable SEO components support JSON-LD structured data for enhanced search results.
+
+Example:
+
+import { SEO } from "@tbe/components";
+
+<SEO
+  seoMeta={seoMeta}
+  schema={{
+    type: "Course",
+    course: {
+      name: "JavaScript Basics",
+      description: "Learn JavaScript from scratch",
+      skillLevel: "Beginner",
+    },
+  }}
+/>
+
+Supported schema examples include:
+
+- Course
+- FAQPage
+
+SEO Automation
+
+Lighthouse audits are configured to run:
+
+- On pushes to the "production" branch
+- Weekly on Monday at 6 AM UTC
+- Through manual GitHub Actions triggers
+
+Metric| Threshold
+SEO| 85% minimum
+Accessibility| 80% warning
+Best Practices| 75% warning
+
+---
+
+🚀 Deployment
+
+Frontend Applications
+
+Frontend applications are configured for deployment through Vercel.
+
+The deployment workflow supports automatic builds triggered by repository updates.
+
+API Service
+
+The centralized API service is deployed through Google Cloud Run.
+
 cd apps/api
+
 ./deploy.sh
-```
 
-### Frontend Deployment (Vercel)
+---
 
-Each app is configured for Vercel deployment with automatic builds on push.
+🔐 Environment Configuration
 
-## 🤖 CI/CD
+Environment variables are configured at the workspace root and can be overridden by individual applications.
 
-GitHub Actions automatically run on PRs to `development` and `production`:
+Root Environment
 
-- **Build Check**: Ensures all apps build successfully
-- **Lint Check**: Code quality and formatting validation
-- **Type Check**: TypeScript type safety verification
-
-## 🔐 Environment Variables
-
-### Shared Variables (Root `.env.local`)
-
-```bash
 # Database
 MONGODB_URI=mongodb://localhost:27017/tbe-platform
 
@@ -196,189 +388,133 @@ NEXTAUTH_SECRET=your-secret-key
 GOOGLE_AUTH_CLIENT_ID=your-google-client-id
 GOOGLE_AUTH_CLIENT_SECRET=your-google-client-secret
 
-# External APIs
+# External Services
 OPENAI_API_KEY=your-openai-key
 YOUTUBE_API_KEY=your-youtube-key
 
-# Payment
+# Payments
 CASHFREE_CLIENT_ID=your-cashfree-id
 CASHFREE_SECRET_KEY=your-cashfree-secret
 
 # Monitoring
 NEXT_PUBLIC_SENTRY_DSN=your-sentry-dsn
-```
 
-### App-Specific Variables
+Security Guidelines
 
-Each app can override shared variables with its own `.env.local` file.
-
-## 🔍 SEO & Indexability
-
-Automated SEO tooling for all TBE apps.
-
-### SEO Auditing
-
-```bash
-# Run Lighthouse SEO audit locally (requires apps running)
-pnpm seo:audit
-
-# Run against production URLs
-pnpm seo:audit:prod
-```
-
-### Sitemap Generation
-
-Sitemaps and robots.txt are automatically generated during build via `next-sitemap`:
-
-```bash
-# Build any app - sitemap is generated in postbuild
-pnpm build:platform
-# Output: public/sitemap.xml, public/robots.txt
-```
-
-### SEO Inspector
-
-Visual dashboard for monitoring SEO health across all apps:
-
-```bash
-# Start the SEO Inspector
-cd apps/testing
-pnpm dev
-# Open http://localhost:3099/seo
-```
-
-Features:
-
-- View Lighthouse scores for all apps
-- Validate meta tags for any URL
-- Monitor route priorities and indexing status
-- Track SEO improvements over time
-
-### JSON-LD Structured Data
-
-The SEO component supports rich snippets via JSON-LD:
-
-```tsx
-import { SEO } from "@tbe/components"
-
-// Course page with structured data
-<SEO
-  seoMeta={seoMeta}
-  schema={{
-    type: "Course",
-    course: {
-      name: "JavaScript Basics",
-      description: "Learn JavaScript from scratch",
-      skillLevel: "Beginner"
-    }
-  }}
-/>
-
-// FAQ page
-<SEO
-  seoMeta={seoMeta}
-  schema={{
-    type: "FAQPage",
-    faq: [
-      { question: "What is React?", answer: "A JavaScript library..." }
-    ]
-  }}
-/>
-```
-
-### CI/CD Integration
-
-Lighthouse audits run automatically:
-
-- On every push to `production` branch
-- Weekly on Monday at 6 AM UTC
-- Manual trigger via GitHub Actions
-
-Thresholds:
-
-- SEO: 85% minimum (fails build if below)
-- Accessibility: 80% warning
-- Best Practices: 75% warning
-
-## 🧪 Testing
-
-Comprehensive testing suite with **Vitest** and **MSW** located in `apps/testing/`.
-
-```bash
-# Run all tests
-pnpm test
-
-# Development workflow
-pnpm test:unit:watch     # Watch mode (fast feedback)
-pnpm test:unit           # Unit tests (components, hooks, utils)
-pnpm test:api            # API endpoint tests
-pnpm test:coverage       # Generate coverage report
-```
-
-**Coverage Requirements:** 70% statements, 65% branches
-
-**CI/CD:** Tests run automatically on PRs to `development` and `production` branches.
-
-**Documentation:** See [`apps/testing/README.md`](apps/testing/README.md) for detailed guide
-
-**Code stability backlog:** Refactor, quality, and test expansion tasks live in [`docs/code-stability.md`](docs/code-stability.md) (checkboxes for parallel work).
-
-## 📖 Contributing
-
-1. **Fork** the repository
-2. **Create** a feature branch: `git checkout -b feature/amazing-feature`
-3. **Commit** changes: `git commit -m 'Add amazing feature'`
-4. **Push** to branch: `git push origin feature/amazing-feature`
-5. **Open** a Pull Request
-
-### Development Guidelines
-
-- Follow the existing code style and conventions
-- Write meaningful commit messages
-- Add tests for new features
-- Update documentation as needed
-- Ensure all CI checks pass
-
-### Adding a New App
-
-1. Create app directory in `apps/`
-2. Configure `package.json` with shared packages
-3. Add scripts to root `package.json`
-4. Update this README with app details
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**Build Failures:**
-
-```bash
-# Clear all node_modules and reinstall
-pnpm clean
-pnpm install
-```
-
-**Port Conflicts:**
-
-```bash
-# Kill processes on specific ports
-npx kill-port 3000 3001 3002 3003 3004
-```
-
-**TypeScript Errors:**
-
-```bash
-# Clear TypeScript cache
-pnpm clean
-pnpm check-types
-```
-
-## 📞 Support
-
-- **Issues**: [GitHub Issues](https://github.com/your-org/tbe-platform/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/tbe-platform/discussions)
-- **Documentation**: Check individual app README files
+- Never commit ".env.local" or other secret-bearing files.
+- Never expose private API keys through client-side environment variables.
+- Use environment-specific credentials for development and production.
+- Rotate credentials immediately if they are accidentally exposed.
+- Validate required environment variables before starting services.
 
 ---
 
-**Built with ❤️ by The Boring Education Team**
+🤝 Contributing
+
+Contributions, improvements, and bug fixes are welcome.
+
+Contribution Workflow
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Add or update tests.
+5. Validate the build and code quality.
+6. Commit your changes.
+7. Push your branch.
+8. Open a pull request.
+
+Branch Naming
+
+feature/feature-name
+fix/bug-description
+refactor/module-name
+docs/documentation-update
+test/test-description
+
+Commit Convention
+
+Prefer descriptive commit messages:
+
+feat: add interview preparation module
+
+fix: resolve authentication redirect issue
+
+refactor: improve shared API utilities
+
+docs: update monorepo setup guide
+
+test: expand quiz API coverage
+
+Development Standards
+
+- Follow existing architectural conventions.
+- Prefer reusable shared packages over duplicated implementations.
+- Maintain strict TypeScript compatibility.
+- Write meaningful tests for new functionality.
+- Keep pull requests focused and reviewable.
+- Update documentation whenever workflows or architecture change.
+- Ensure all relevant CI checks pass before merging.
+
+---
+
+➕ Adding a New Application
+
+To introduce a new application into the TBE ecosystem:
+
+1. Create the application directory under "apps/".
+2. Configure its "package.json".
+3. Integrate the required shared packages.
+4. Add development and build scripts to the root workspace.
+5. Configure environment variables and deployment settings.
+6. Add appropriate tests.
+7. Update the application architecture table and documentation.
+
+---
+
+🐛 Troubleshooting
+
+Dependency or Build Issues
+
+pnpm clean
+
+pnpm install
+
+pnpm build
+
+Port Conflicts
+
+npx kill-port 3000 3001 3002 3003 3004
+
+TypeScript Cache Issues
+
+pnpm clean
+
+pnpm check-types
+
+For application-specific issues, refer to the relevant README or open an issue.
+
+---
+
+📚 Documentation
+
+- Root README: Project overview and development guide
+- Individual application READMEs: App-specific architecture and setup
+- "apps/testing/README.md": Testing infrastructure and workflows
+- "docs/code-stability.md": Refactoring and code stability backlog
+
+---
+
+📬 Support & Community
+
+- Issues: "GitHub Issues" (https://github.com/your-org/tbe-platform/issues)
+- Discussions: "GitHub Discussions" (https://github.com/your-org/tbe-platform/discussions)
+- Documentation: Application-specific documentation within the repository
+
+---
+
+<p align="center">
+  <strong>Built with ❤️ by The Boring Education Team</strong>
+</p><p align="center">
+  <i>One ecosystem. Multiple journeys. A better way to learn.</i>
+</p>
